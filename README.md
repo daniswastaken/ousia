@@ -26,7 +26,7 @@
 </p>
 
 > [!NOTE]
-> This branch (`models/ousia`) hosts **Alcene Ousia**, a 39.3M-parameter Small Language Model targeting **Alcene Spark** (`ESP32-S3-N16R8`).
+> This repository hosts **Alcene Ousia**, a 39.3M-parameter Small Language Model targeting **Alcene Spark** (`ESP32-S3-N16R8`). Originally on [`daniswastaken/alcene` (`models/ousia`)](https://github.com/daniswastaken/alcene/tree/models/ousia).
 
 > [!TIP]
 > Ousia is a simple general QA model trained from scratch on 20B tokens using **Modal** (`$30/mo` free credits).
@@ -97,10 +97,10 @@ MIT — see [`LICENSE`](LICENSE). Copyright (c) 2026 Handaru Daniswara.
 
 ## Star History
 
-<a href="https://star-history.com/#daniswastaken/alcene&Date">
+<a href="https://star-history.com/#daniswastaken/ousia&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=daniswastaken/alcene&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=daniswastaken/alcene&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=daniswastaken/alcene&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=daniswastaken/ousia&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=daniswastaken/ousia&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=daniswastaken/ousia&type=Date" />
   </picture>
 </a>

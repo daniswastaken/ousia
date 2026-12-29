@@ -11,10 +11,10 @@ vol = modal.Volume.from_name("ousia", create_if_missing=True)
 def init_dirs():
     for path in [
         # All the path you want
-        "data/datasets/pretraining",
-        "data/datasets/sft",
-        "data/tokenizers",
-        "data/checkpoints",
+        "/data/datasets/pretraining",
+        "/data/datasets/sft",
+        "/data/tokenizers",
+        "/data/checkpoints",
     ]:
         # Create the path, if it already exist
         # then it's fine
