@@ -3,12 +3,6 @@
 > [!NOTE]
 > 16-week learning and build plan for **Alcene Ousia** (`39,334,400` params → `16,025,792 B` mixed 4/3-bit binary, `V = 7,680`) targeting **Alcene Spark** (`ESP32-S3-N16R8`: 16 MB flash, 8 MB PSRAM) using **Modal's `$30/mo` free compute**.
 
-## Modal Setup (Zero-Waste Rules)
-
-- **Single GPU, BF16:** No multi-GPU DDP needed. Benchmark `L4` (`$0.74/hr`), `L40S` (`$1.99/hr`), and `H100` (`$4.29/hr`) for 2 minutes first, then pick the cheapest per token (`L40S` finishes `20B` tokens in `~9–12 hr` for `~$20–$26`).
-- **CPU for data:** Tokenize and shard on Modal CPU workers (`~$0.50–$1.00`), never on a GPU.
-- **Free Volume storage:** Modal includes **1 TiB/mo** of Volume storage free (`$0.09/GiB/mo` only above 1 TiB). Keep all `~40 GB` shards and checkpoints directly on a Modal Volume (`$0/mo`, zero re-download overhead).
-
 ## Timeline Overview
 
 | Weeks | Modal Spend | Phase | Focus |
@@ -33,7 +27,6 @@ See [`README.md#datasets`](README.md#datasets) for exact dataset ratios and toke
   - [ ] Implement `llama.py` (`39,334,400` params) and Modal Volume checkpoint auto-resume
 - **Modal (Month 1, `~$1–$2`)**
   - [ ] 1-batch overfit test & 5-minute resume test
-  - [ ] 2-minute speed test on `L4`, `L40S`, and `H100` to pick the cheapest GPU
 - **Exit Gate**
   - Exact parameter count (`39,334,400`)
   - Lossless checkpoint resume
@@ -43,7 +36,7 @@ See [`README.md#datasets`](README.md#datasets) for exact dataset ratios and toke
 ### Phase 2: Data and Dry Run (W3-4)
 
 - **Local**
-  - [ ] Write dataset filter/mix script and synthetic arithmetic + Python generator
+  - [ ] Write dataset filter/mix script
   - [ ] Write mixed 4/3-bit binary packer (`16,025,792 B`) and flash dummy weights to **Alcene Spark** (`mmap` + PSRAM check)
 - **Modal (Month 1, `~$2–$3`)**
   - [ ] Train `V = 7,680` BPE tokenizer (`0–9` single digits) on `500M–1.0B` sample (CPU)

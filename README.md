@@ -47,26 +47,20 @@ Trained on a `500M–1.0B` token sample of the Stage 1 Main mix before sharding 
 
 | Dataset | Share | Tokens | Notes |
 | :--- | :---: | :---: | :--- |
-| [`karpathy/climbmix-400b-shuffle`](https://huggingface.co/datasets/karpathy/climbmix-400b-shuffle) | `62.5%` | `11.25B` | General text & Q&A (commercial swap: `nvidia/Nemotron-CC-v2.1`) |
-| [`HuggingFaceTB/smollm-corpus`](https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus) (`cosmopedia-v2`) | `25.0%` | `4.50B` | Textbooks |
-| [`nvidia/Nemotron-CC-Math-v1`](https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1) (`4plus`) | `6.0%` | `1.08B` | Math (filter heavy LaTeX) |
-| [`nvidia/Nemotron-CC-Code-v1`](https://huggingface.co/datasets/nvidia/Nemotron-CC-Code-v1) | `3.0%` | `0.54B` | Short Python only |
+| [`karpathy/climbmix-400b-shuffle`](https://huggingface.co/datasets/karpathy/climbmix-400b-shuffle) | `70.0%` | `12.60B` | General text & Q&A (commercial swap: `nvidia/Nemotron-CC-v2.1`) |
+| [`HuggingFaceTB/smollm-corpus`](https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus) (`cosmopedia-v2`) | `27.5%` | `4.95B` | Textbooks |
 | [`karpathy/tinystories-gpt4-clean`](https://huggingface.co/datasets/karpathy/tinystories-gpt4-clean) | `2.5%` | `0.45B` | Simple clean English (`< 1` epoch) |
-| Synthetic inline | `1.0%` | `0.18B` | Arithmetic + short Python |
 
 **Annealing (`2.00B` tokens, `10.0%`, during LR decay):**
 
 | Dataset | Share | Tokens |
 | :--- | :---: | :---: |
-| `karpathy/climbmix-400b-shuffle` | `45.0%` | `0.90B` |
-| `HuggingFaceTB/smollm-corpus` (`cosmopedia-v2`) | `35.0%` | `0.70B` |
-| `nvidia/Nemotron-CC-Math-v1` (`4plus`, filtered) | `10.0%` | `0.20B` |
-| `nvidia/Nemotron-CC-Code-v1` (short Python) | `6.0%` | `0.12B` |
-| Synthetic inline | `4.0%` | `0.08B` |
+| `karpathy/climbmix-400b-shuffle` | `59.0%` | `1.18B` |
+| `HuggingFaceTB/smollm-corpus` (`cosmopedia-v2`) | `41.0%` | `0.82B` |
 
 **Holdout & Replay (never trained in Stage 1, sampled at Main ratios):**
-- `val_holdout` (`20.0M` tokens): `12.50M` ClimbMix, `5.00M` Cosmopedia-v2, `1.20M` Math, `0.60M` Code, `0.50M` TinyStories, `0.20M` Synthetic — validation only.
-- `qad_replay` (`100.0M` tokens): `62.50M` ClimbMix, `25.00M` Cosmopedia-v2, `6.00M` Math, `3.00M` Code, `2.50M` TinyStories, `1.00M` Synthetic — Stage 3 QAD replay only.
+- `val_holdout` (`20.0M` tokens): `14.00M` ClimbMix, `5.50M` Cosmopedia-v2, `0.50M` TinyStories — validation only.
+- `qad_replay` (`100.0M` tokens): `70.00M` ClimbMix, `27.50M` Cosmopedia-v2, `2.50M` TinyStories — Stage 3 QAD replay only.
 
 ### Stage 2: SFT (`30.0M` Tokens, Assistant Loss Only)
 
