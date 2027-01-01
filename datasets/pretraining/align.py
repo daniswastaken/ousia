@@ -15,7 +15,7 @@ DATASETS = [
 ]
 
 OUT_PATH = "/data/datasets/pretraining/train_shuffled.jsonl"
-BUCKET_DIR = "/tmp/buckets"
+BUCKET_DIR = "/data/tmp/buckets"
 
 
 # Stream and merge shuffle different datasets
@@ -23,7 +23,6 @@ BUCKET_DIR = "/tmp/buckets"
 @app.function(
     volumes={"/data": vol},
     timeout=28800,  # Override 5 min timeout
-    ephemeral_disk=150 * 1024,  # ~150 GiB temp disk (needed for ~71-90 GB buckets)
 )
 def shuffleMerge():
     import os
@@ -74,7 +73,9 @@ def shuffleMerge():
             os.remove(b_path)
             print(f"Merged bucket {i + 1}/{N_BUCKETS}")
 
-    # Write all changes to disk
+    # Delete temp and write all changes to disk
+    os.rmdir(BUCKET_DIR)
+    os.rmdir(os.path.dirname(BUCKET_DIR))
     vol.commit()
 
 
